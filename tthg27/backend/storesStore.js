@@ -37,6 +37,34 @@ function indexRows(rows) {
   return map;
 }
 
+/** One row per soldTo/Store — Map.values() repeats the same object for each lookup alias. */
+function uniqueWideRows(mapOrRows) {
+  const iter = mapOrRows instanceof Map ? mapOrRows.values() : mapOrRows;
+  const seen = new Set();
+  const list = [];
+  for (const row of iter) {
+    const id = String(row.soldTo || row.Store || '').trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    list.push(row);
+  }
+  return list;
+}
+
+function wideRowToGeoAccount(row) {
+  return {
+    soldTo: row.soldTo,
+    legacyStore: row.legacyStore,
+    name: row.Name,
+    street: row.street,
+    suburb: row.suburb,
+    suburbKey: normalizeSuburbKey(row.suburb),
+    state: row.state,
+    zip: row.zip,
+    banner: row.Banner || 'TTHG',
+  };
+}
+
 async function reloadStores() {
   const csvPath = resolveStoresCsvPath();
   if (!csvPath) {
@@ -55,17 +83,7 @@ async function reloadStores() {
     geoAccounts = [];
     geoIndexes = null;
     if (storesV2Geo) {
-      geoAccounts = [...storesById.values()].map((row) => ({
-        soldTo: row.soldTo,
-        legacyStore: row.legacyStore,
-        name: row.Name,
-        street: row.street,
-        suburb: row.suburb,
-        suburbKey: normalizeSuburbKey(row.suburb),
-        state: row.state,
-        zip: row.zip,
-        banner: row.Banner,
-      }));
+      geoAccounts = uniqueWideRows(storesById).map(wideRowToGeoAccount);
       geoIndexes = buildGeoIndexes(geoAccounts);
     }
     return { ...result, source: 'postgres', v2Geo: storesV2Geo };
@@ -77,16 +95,10 @@ async function reloadStores() {
   geoAccounts = [];
   geoIndexes = null;
   if (storesV2Geo) {
-    geoAccounts = rows.map((row) => ({
+    geoAccounts = uniqueWideRows(rows).map((row) => wideRowToGeoAccount({
+      ...row,
       soldTo: String(row.soldTo),
-      legacyStore: row.legacyStore,
-      name: row.Name,
-      street: row.street,
-      suburb: row.suburb,
-      suburbKey: normalizeSuburbKey(row.suburb),
-      state: row.state,
-      zip: row.zip,
-      banner: row.Banner || 'TTHG',
+      Banner: row.Banner || 'TTHG',
     }));
     geoIndexes = buildGeoIndexes(geoAccounts);
   }
@@ -171,7 +183,13 @@ function listAccountsInSuburb(state, suburb) {
   const su = normalizeSuburbKey(suburb);
   const geoKey = `${st}|${su}`;
   const accounts = geoIndexes.accountsByStateSuburb.get(geoKey) || [];
-  return accounts.map((a) => ({
+  const seen = new Set();
+  return accounts.filter((a) => {
+    const key = String(a.soldTo || a.legacyStore || '').trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).map((a) => ({
     soldTo: a.soldTo,
     storeNo: a.legacyStore || a.soldTo,
     storeName: a.name,
