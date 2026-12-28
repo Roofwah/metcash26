@@ -119,7 +119,7 @@ const StoreConfirm: React.FC<StoreConfirmProps> = ({
             <p className="store-confirm-meta">Group: {storeData.ownerGroup}</p>
           ) : null}
           <p className="store-confirm-intro">
-            We are preparing some insights and the 2027 Metcash Expo Deals, please wait.
+            We are preparing some insights and the 2027 Expo deals, please wait.
           </p>
           {!showNext ? (
             <div className="store-confirm-waiting" aria-live="polite">

@@ -1,38 +1,111 @@
 /**
- * Laptop / desktop only — mouse/trackpad, not touch iPads (even wide landscape).
- * iPad layout lives in ipad.css (768px+ touch tablets).
+ * Laptop / desktop only — mouse/trackpad (not touch iPads).
+ * Full-width immersive backgrounds; centered content rail where it helps readability.
  */
 @media (min-width: 1367px) and (hover: hover) and (pointer: fine) {
   :root {
-    --tthg-laptop-rail: 1000px;
-    --tthg-laptop-side: max(1.25rem, calc((100vw - var(--tthg-laptop-rail)) / 2));
+    --tthg-laptop-rail: min(1120px, 94vw);
+    --tthg-laptop-gutter: max(1.25rem, calc((100vw - var(--tthg-laptop-rail)) / 2));
   }
 
   body {
-    background-color: #c4c5c6;
+    background-color: #0c2a59;
   }
 
   #root .App.with-nav {
-    max-width: var(--tthg-laptop-rail);
-    margin: 0 auto;
-    padding: 14px 18px 60px;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 60px;
     box-sizing: border-box;
   }
 
   .floating-nav {
-    left: calc(var(--tthg-laptop-side) + 8px);
+    left: calc(var(--tthg-laptop-gutter) + 10px);
+  }
+
+  /* Full viewport width — avoid grey side gutters + narrow blue stripe */
+  .store-confirm,
+  .loading-container {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+  }
+
+  .store-confirm-card {
+    display: grid;
+    grid-template-columns: 1fr minmax(200px, 32%);
+    align-items: stretch;
+    max-width: min(920px, calc(100vw - 3rem));
+    min-height: min(72vh, 720px);
+    padding: 2.25rem 2.25rem 2rem;
+    text-align: left;
+  }
+
+  .store-confirm-content {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0.5rem 0.5rem 1rem;
+    align-self: center;
+    text-align: center;
+  }
+
+  .store-confirm-mascot {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    height: auto;
+    max-height: min(420px, 72vh);
+    width: 100%;
+    max-width: 280px;
+    right: auto;
+    bottom: auto;
+  }
+
+  .store-confirm-intro {
+    max-width: 38rem;
+  }
+
+  .store-confirm-actions--stack {
+    max-width: 22rem;
+  }
+
+  .loading-card {
+    max-width: min(920px, calc(100vw - 3rem));
+  }
+
+  .user-form-container {
+    max-width: var(--tthg-laptop-rail);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem var(--tthg-laptop-gutter) 2rem;
+    box-sizing: border-box;
   }
 
   .offers-listing-container.tthg-legacy-offers-listing {
+    max-width: var(--tthg-laptop-rail);
+    margin-left: auto;
+    margin-right: auto;
     padding-left: 0;
     padding-right: 0;
     padding-top: 0.25rem;
+    box-sizing: border-box;
   }
 
   .offers-listing-container.tthg-legacy-offers-listing .tthg-legacy-offers-header {
-    left: var(--tthg-laptop-side) !important;
-    right: var(--tthg-laptop-side) !important;
+    left: var(--tthg-laptop-gutter) !important;
+    right: var(--tthg-laptop-gutter) !important;
     width: auto !important;
+    max-width: var(--tthg-laptop-rail);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .offers-listing-container .tthg-legacy-offers-grid,
@@ -43,25 +116,18 @@
     margin-right: auto;
   }
 
-  .user-form-container {
+  .order-summary-container {
     max-width: var(--tthg-laptop-rail);
     margin-left: auto;
     margin-right: auto;
-    padding-top: 1rem;
-  }
-
-  .order-summary-container,
-  .store-confirm-container {
-    max-width: var(--tthg-laptop-rail);
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: var(--tthg-laptop-gutter);
+    padding-right: var(--tthg-laptop-gutter);
     box-sizing: border-box;
   }
 
   .footer .footer-content {
-    max-width: calc(var(--tthg-laptop-rail) + 36px);
-    margin: 0 auto;
+    max-width: none;
+    padding-left: max(12px, var(--tthg-laptop-gutter));
+    padding-right: max(12px, var(--tthg-laptop-gutter));
   }
 }
