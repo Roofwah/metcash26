@@ -4,7 +4,7 @@
   "scripts": {
     "build": "npm run render-build",
     "start": "npm run render-start",
-    "render-build": "npm --prefix backend install --include=dev && npm --prefix frontend install --include=dev && CI= DISABLE_ESLINT_PLUGIN=true npm --prefix frontend run build && npm --prefix ../ww26/backend install && npm --prefix ../ww26/frontend install --include=dev && REACT_APP_GIT_COMMIT=${RENDER_GIT_COMMIT:-$(git rev-parse --short HEAD 2>/dev/null || echo dev)} CI= DISABLE_ESLINT_PLUGIN=true npm --prefix ../ww26/frontend run build && npm --prefix ../tthg27/backend install && npm --prefix ../tthg27/ipad/frontend install --include=dev && CI= DISABLE_ESLINT_PLUGIN=true npm --prefix ../tthg27/ipad/frontend run build && npm --prefix ../ihg27/backend install && npm --prefix ../ihg27/frontend install --include=dev && CI= DISABLE_ESLINT_PLUGIN=true npm --prefix ../ihg27/frontend run build",
+    "render-build": "sh scripts/render-build.sh",
     "render-start": "npm --prefix backend start",
     "restart": "sh -c 'CI= DISABLE_ESLINT_PLUGIN=true npm --prefix frontend run build && (lsof -ti:5001 2>/dev/null | xargs kill -9 2>/dev/null; true) && npm --prefix backend start'",
     "reload-api": "curl -sS -X POST http://localhost:5001/api/reload-offers && echo"
