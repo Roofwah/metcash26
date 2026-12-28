@@ -213,16 +213,17 @@ async function getOrderEmailModel(orderId) {
   let offerToName = new Map();
   if (offerIds.length > 0) {
     const { rows: offerRows } = await pool.query(
-      `SELECT "OFFER", MAX("Offer Name") AS oname, MAX("Offer Group") AS og
+      `SELECT offer_key,
+              MAX(COALESCE(NULLIF(TRIM(range_name), ''), NULLIF(TRIM(offer_group), ''))) AS label
        FROM offers
-       WHERE "OFFER" = ANY($1)
-       GROUP BY "OFFER"`,
+       WHERE offer_key = ANY($1)
+       GROUP BY offer_key`,
       [offerIds],
     );
     offerToName = new Map(
       offerRows.map((r) => [
-        String(r.OFFER || '').trim(),
-        String(r.oname || '').trim() || String(r.og || '').trim(),
+        String(r.offer_key || '').trim(),
+        String(r.label || '').trim(),
       ]),
     );
   }
@@ -263,7 +264,10 @@ async function getOrderEmailModel(orderId) {
 async function sendTthg27OrderConfirmationEmail({ orderId, body, authEmail }) {
   const repRecipient = normalizeEmail(body?.repEmail || authEmail || '');
   const capturedRecipient = normalizeEmail(body?.email || '');
-  if (!repRecipient) return { skipped: true, reason: 'no_rep_email' };
+  if (!repRecipient) {
+    console.warn('TTHG27 order email skipped: no rep email on payload or auth session.');
+    return { skipped: true, reason: 'no_rep_email' };
+  }
 
   const model = await getOrderEmailModel(orderId);
   if (!model) throw new Error(`Order model not found for #${orderId}`);
@@ -281,7 +285,7 @@ async function sendTthg27OrderConfirmationEmail({ orderId, body, authEmail }) {
       customerEmail: capturedRecipient,
     });
   }
-  await sendEmailMessage({
+  const sendResult = await sendEmailMessage({
     to: repRecipient,
     subject: `${EXPO_ORDER_LABEL} - ${model.storeName} - ${formatPublicOrderCode(model.orderId)}`,
     html: repHtml,
@@ -289,6 +293,10 @@ async function sendTthg27OrderConfirmationEmail({ orderId, body, authEmail }) {
     from: orderEmailFrom,
     replyTo: orderReplyTo || undefined,
   });
+  if (sendResult?.skipped) {
+    console.warn('TTHG27 order email skipped: SMTP/EMAIL_FROM not configured.');
+    return { skipped: true, reason: 'mail_transport' };
+  }
   return { ok: true };
 }
 

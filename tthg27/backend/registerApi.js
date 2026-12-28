@@ -210,11 +210,16 @@ async function registerTthg27Api(app, options = {}) {
       const result = await saveTthg27Order(body);
       const authEmail = normalizeEmail(req.auth?.email || '');
       try {
-        await sendTthg27OrderConfirmationEmail({
+        const mailResult = await sendTthg27OrderConfirmationEmail({
           orderId: result.orderId,
           body,
           authEmail,
         });
+        if (mailResult?.skipped) {
+          console.warn(
+            `TTHG27 order #${result.orderId} saved but confirmation email skipped (${mailResult.reason || 'unknown'}).`,
+          );
+        }
       } catch (mailErr) {
         console.error('TTHG27 order email send failed:', mailErr.message || mailErr);
       }
