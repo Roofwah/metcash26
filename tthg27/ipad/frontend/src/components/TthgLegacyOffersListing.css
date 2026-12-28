@@ -950,7 +950,7 @@
 }
 
 /* iPad: product / qty / price rows on cards */
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
   .offers-listing-container.tthg-legacy-offers-listing .offer-descriptions-table,
   .offers-listing-container.tthg-legacy-offers-listing .tthg-offer-lines-table td {
     font-size: 1.12rem;
@@ -969,7 +969,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
   .offers-listing-container.tthg-legacy-offers-listing {
     /* Do not use padding shorthand — it was wiping ipad.css top inset for the fixed header */
     padding-top: 0 !important;
@@ -1000,7 +1000,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
   .offers-listing-container.tthg-legacy-offers-listing .tthg-legacy-offers-header {
     position: fixed !important;
   }

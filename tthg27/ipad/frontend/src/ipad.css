@@ -2,7 +2,7 @@
  * iPad-Only Layout System
  * ===========================================================
  * Portrait:  768px – 1023px  (iPad in hand, one-thumb use)
- * Landscape: 1024px – 1366px (iPad on table, two-hand use)
+ * Landscape: 1024px+ (iPad on table; includes large iPad landscape >1366px via touch media)
  *
  * Philosophy:
  *  - This IS the design target. Not a rescue patch.
@@ -16,7 +16,7 @@
    1. BASE RESET + FONT SCALE
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   html {
     font-size: 14px; /* anchors rem — all rem values shrink proportionally */
@@ -38,7 +38,7 @@
    2. USER FORM — wizard + home screen
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   /* Container */
   .user-form-container {
@@ -423,7 +423,7 @@
    2b. HOME SCREEN — landscape (logos side-by-side)
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
 
   .form-card:has(.home-screen) {
     max-width: min(98.5vw, 1090px);
@@ -555,7 +555,7 @@
    3. STORE CONFIRM
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .store-confirm {
     padding: 20px;
@@ -600,7 +600,7 @@
    4. LOADING STEP
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .loading-container {
     padding: 16px;
@@ -774,7 +774,7 @@
    5. OFFERS LISTING
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .offers-listing-container {
     padding: 0.5rem;
@@ -960,7 +960,7 @@
    6. ORDER SUMMARY
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .order-summary-container {
     padding: 0.7rem;
@@ -1101,7 +1101,7 @@
    7. OFFER DETAIL
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .offer-detail-container {
     padding: 0.8rem;
@@ -1213,7 +1213,7 @@
    8. EMPTY CART + THANK YOU
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .empty-cart-thankyou-container {
     padding: 1rem;
@@ -1253,7 +1253,7 @@
    9. FOOTER
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .footer {
     padding: 9px 14px;
@@ -1298,7 +1298,7 @@
    10. FLOATING DBLE NAV — preserved exactly
    ═══════════════════════════════════════════════════════════ */
 
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
 
   .floating-nav {
     top:  calc(10px + env(safe-area-inset-top));
@@ -1366,7 +1366,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 /* Portrait iPad card lock */
-@media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
   .user-form-container .form-card,
   .store-confirm-card,
   .loading-card,
@@ -1386,7 +1386,7 @@
 }
 
 /* Landscape iPad card lock */
-@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
   .user-form-container .form-card,
   .store-confirm-card,
   .loading-card,

@@ -1081,7 +1081,7 @@
 }
 
 /* ── iPad / tablet: paged carousels (1 card/page portrait · 2/page landscape) ── */
-@media (min-width: 768px) and (max-width: 1366px) {
+@media (min-width: 768px) and (max-width: 1366px), (min-width: 1367px) and (hover: none) and (pointer: coarse) {
   .offers-listing-container {
     overflow-x: hidden;
   }
@@ -1126,7 +1126,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
   .offers-strip-host .offer-card {
     padding: 0.55rem 0.65rem;
     gap: 0.38rem;
@@ -1168,7 +1168,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1366px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 768px) and (max-width: 1366px) and (prefers-reduced-motion: reduce), (min-width: 1367px) and (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
   .offers-strip-host .offers-carousel--single {
     scroll-snap-type: none;
   }

@@ -1,8 +1,8 @@
 /**
- * Laptop / desktop (> iPad layout band 1366px).
- * Center a readable column; iPad rules in ipad.css stay unchanged.
+ * Laptop / desktop only — mouse/trackpad, not touch iPads (even wide landscape).
+ * iPad layout lives in ipad.css (768px+ touch tablets).
  */
-@media (min-width: 1367px) {
+@media (min-width: 1367px) and (hover: hover) and (pointer: fine) {
   :root {
     --tthg-laptop-rail: 1000px;
     --tthg-laptop-side: max(1.25rem, calc((100vw - var(--tthg-laptop-rail)) / 2));
