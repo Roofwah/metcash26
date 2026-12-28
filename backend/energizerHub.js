@@ -25,20 +25,28 @@ const CHANNELS = [
     requiredGrant: 'ww26',
   },
   {
+    id: 'tthg27',
+    route: '/tthg27/ipad',
+    label: 'TTHG / Mitre 10',
+    subtitle: 'Expo 2027 ordering',
+    status: 'active',
+    requiredGrant: 'tthg27',
+  },
+  {
+    id: 'ihg27',
+    route: '/ihg27',
+    label: 'IHG',
+    subtitle: 'Independent Hardware · Expo 2027',
+    status: 'hidden',
+    requiredGrant: 'ihg27',
+  },
+  {
     id: 'bunnings26',
     route: '/bunnings26',
     label: 'Bunnings',
     subtitle: 'In-aisle DBLE sessions',
     status: 'coming_soon',
     requiredGrant: 'bunnings26',
-  },
-  {
-    id: 'mitre10',
-    route: '/mitre10',
-    label: 'TTHG / Mitre 10',
-    subtitle: 'Coming soon',
-    status: 'coming_soon',
-    requiredGrant: 'mitre10',
   },
 ];
 
@@ -71,7 +79,7 @@ function registerEnergizerHub(app, opts) {
   const pool = opts.pool;
 
   const devGrants = String(
-    process.env.PLATFORM_DEV_GRANTS || 'metcash26,ww26,bunnings26,mitre10',
+    process.env.PLATFORM_DEV_GRANTS || 'metcash26,ww26,bunnings26,tthg27',
   )
     .split(',')
     .map((g) => g.trim())
@@ -97,7 +105,11 @@ function registerEnergizerHub(app, opts) {
           [email],
         );
         const fromDb = rows.map((r) => String(r.channel_id).trim()).filter(Boolean);
-        if (fromDb.length > 0) grants = fromDb;
+        if (fromDb.length > 0) {
+          grants = fromDb;
+          // Same Energizer AU login — show TTHG hub tile for all granted reps.
+          if (!grants.includes('tthg27')) grants.push('tthg27');
+        }
       } catch {
         // optional RBAC table
       }

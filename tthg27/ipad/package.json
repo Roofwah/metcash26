@@ -1,0 +1,9 @@
+{
+  "name": "tthg27-ipad",
+  "private": true,
+  "scripts": {
+    "install-all": "npm --prefix frontend install",
+    "build": "CI= DISABLE_ESLINT_PLUGIN=true npm --prefix frontend run build",
+    "start": "PORT=3005 npm --prefix frontend start"
+  }
+}

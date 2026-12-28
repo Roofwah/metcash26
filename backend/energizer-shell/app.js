@@ -35,6 +35,8 @@ const LOCAL_CHANNEL_PORTS = {
   metcash26: 5001,
   bunnings26: 5002,
   ww26: 5003,
+  ihg27: 5004,
+  tthg27: 5005,
 };
 
 function showMessage(el, text) {
@@ -58,6 +60,9 @@ function channelHref(ch) {
   }
   if (ch.id === 'metcash26') {
     return '/metcash26/?hub=1';
+  }
+  if (ch.id === 'tthg27') {
+    return '/tthg27/ipad/';
   }
   return ch.route;
 }

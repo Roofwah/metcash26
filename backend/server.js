@@ -199,6 +199,40 @@ const IS_LOCAL_APP_BASE =
 const ALLOW_LOCAL_OTP_PREVIEW =
   String(process.env.ALLOW_LOCAL_OTP_PREVIEW || (IS_LOCAL_APP_BASE ? 'true' : 'false')).toLowerCase() === 'true' &&
   process.env.NODE_ENV !== 'production';
+
+/** Local dev when Postgres is unavailable (TTHG / Metcash iPad on localhost). */
+const devOtpByEmail = new Map();
+const devSessionsById = new Map();
+let dbReady = false;
+
+function storeDevOtp(email, code) {
+  devOtpByEmail.set(email, {
+    hash: sha256Hex(code),
+    expiresAt: addMinutes(new Date(), OTP_CODE_MINUTES),
+  });
+}
+
+function consumeDevOtp(email, code) {
+  const entry = devOtpByEmail.get(email);
+  if (!entry || entry.hash !== sha256Hex(code)) return false;
+  if (entry.expiresAt.getTime() <= Date.now()) {
+    devOtpByEmail.delete(email);
+    return false;
+  }
+  devOtpByEmail.delete(email);
+  return true;
+}
+
+function createDevSession(email) {
+  const sessionId = crypto.randomBytes(32).toString('hex');
+  const expiresAt = addDays(new Date(), AUTH_SESSION_DAYS);
+  devSessionsById.set(sessionId, {
+    email,
+    expires_at: expiresAt.toISOString(),
+    revoked_at: null,
+  });
+  return sessionId;
+}
 const ALLOWED_LOGIN_EMAILS = new Set(
   String(process.env.ALLOWED_LOGIN_EMAILS || '')
     .split(',')
@@ -294,6 +328,17 @@ function clearSessionCookie(res) {
 
 async function getSessionById(sessionId) {
   if (!sessionId) return null;
+  if (ALLOW_LOCAL_OTP_PREVIEW && !dbReady) {
+    const row = devSessionsById.get(sessionId);
+    if (!row) return null;
+    if (new Date(row.expires_at).getTime() <= Date.now()) return null;
+    return {
+      session_id: sessionId,
+      email: row.email,
+      expires_at: row.expires_at,
+      revoked_at: row.revoked_at,
+    };
+  }
   const { rows } = await pool.query(
     `SELECT session_id, email, expires_at, revoked_at
      FROM auth_sessions
@@ -334,6 +379,13 @@ app.post('/api/auth/request-link', async (req, res) => {
     // Avoid account enumeration: always return ok.
     if (ALLOWED_LOGIN_EMAILS.size > 0 && !ALLOWED_LOGIN_EMAILS.has(email)) {
       return res.json({ ok: true });
+    }
+
+    if (ALLOW_LOCAL_OTP_PREVIEW && !dbReady) {
+      const otpCode = generateOtpCode();
+      storeDevOtp(email, otpCode);
+      console.log(`[dev auth] OTP for ${email}: ${otpCode}`);
+      return res.json({ ok: true, localOtpCode: otpCode, expiresInMinutes: OTP_CODE_MINUTES });
     }
 
     const otpCode = generateOtpCode();
@@ -429,6 +481,15 @@ app.post('/api/auth/verify-link', async (req, res) => {
       }
       if (!/^\d{6}$/.test(code)) {
         return res.status(400).json({ ok: false, error: 'Enter the 6-digit code.' });
+      }
+
+      if (ALLOW_LOCAL_OTP_PREVIEW && !dbReady) {
+        if (!consumeDevOtp(email, code)) {
+          return res.status(400).json({ ok: false, error: 'Invalid or expired code.' });
+        }
+        const sessionId = createDevSession(email);
+        setSessionCookie(res, sessionId);
+        return res.json({ ok: true, email });
       }
 
       const submittedHash = sha256Hex(code);
@@ -3745,6 +3806,22 @@ registerEnergizerHub(app, {
   pool,
 });
 
+// TTHG27 API + /tthg27/ipad static — always mount (dev API-only without Metcash frontend build)
+const tthg27BundlePath = [
+  path.join(__dirname, '..', 'tthg27', 'backend', 'bundle.js'),
+  path.join(__dirname, '..', '..', 'tthg27', 'backend', 'bundle.js'),
+].find((p) => fs.existsSync(p));
+if (tthg27BundlePath) {
+  const { attachTthg27 } = require(tthg27BundlePath);
+  attachTthg27(app, { requireAuth })
+    .then((result) => {
+      if (result?.ok) console.log('TTHG27 bundled at /api/tthg27 (+ /tthg27/ipad when built)');
+    })
+    .catch((err) => console.error('TTHG27 bundle failed:', err.message || err));
+} else {
+  console.warn('TTHG27 bundle.js not found — skip /api/tthg27');
+}
+
 // ---------------------------------------------------------------------------
 // Serve React build (single-service deployment)
 // ---------------------------------------------------------------------------
@@ -3815,6 +3892,21 @@ if (buildPath) {
   } else {
     console.warn('WW26 bundle.js not found — skip /ww26 (dev-only metcash checkout?)');
   }
+  // IHG27 (/ihg27 + /api/ihg27/*) — bundled IHG Expo ordering (from ihg26)
+  const ihg27BundlePath = [
+    path.join(__dirname, '..', 'ihg27', 'backend', 'bundle.js'),
+    path.join(__dirname, '..', '..', 'ihg27', 'backend', 'bundle.js'),
+  ].find((p) => fs.existsSync(p));
+  if (ihg27BundlePath) {
+    const { attachIhg27 } = require(ihg27BundlePath);
+    attachIhg27(app, { requireAuth })
+      .then((result) => {
+        if (result?.ok) console.log('IHG27 bundled at /ihg27');
+      })
+      .catch((err) => console.error('IHG27 bundle failed:', err.message || err));
+  } else {
+    console.warn('IHG27 bundle.js not found — skip /ihg27');
+  }
   app.get('/', (req, res) => {
     if (!fs.existsSync(landingIndexPath)) {
       return res.status(404).type('html').send('<h1>DBLE landing page not found</h1>');
@@ -3828,8 +3920,6 @@ if (buildPath) {
 // ---------------------------------------------------------------------------
 // Boot
 // ---------------------------------------------------------------------------
-let dbReady = false;
-
 async function initDbWithRetry() {
   try {
     await initDb();

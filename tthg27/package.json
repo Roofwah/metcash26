@@ -1,0 +1,14 @@
+{
+  "name": "tthg27-channel",
+  "private": true,
+  "scripts": {
+    "install-all": "npm --prefix backend install",
+    "schema:init": "npm --prefix backend run schema:init",
+    "offers:load": "npm --prefix backend run offers:load",
+    "stores:load": "npm --prefix backend run stores:load",
+    "start": "npm --prefix backend start",
+    "build": "npm --prefix ipad run build",
+    "ipad:start": "npm --prefix ipad run start",
+    "ipad:build": "npm --prefix ipad run build"
+  }
+}

@@ -1,0 +1,33 @@
+DOWNLOAD
+
+SELECT
+  o.id AS order_id,
+  o.created_at AS order_created_at,
+  o.user_name,
+  o.store_number,
+  o.store_name,
+  o.position,
+  o.email,
+  o.purchase_order,
+  o.total_value,
+  oi.id AS order_item_id,
+  oi.order_id AS item_order_id,
+  oi.offer_id,
+  oi.offer_tier,
+  oi.description AS item_description,
+  oi.quantity AS item_quantity,
+  oi.cost AS item_cost
+FROM public.orders o
+LEFT JOIN public.order_items oi
+  ON oi.order_id = o.id
+ORDER BY o.created_at DESC, o.id DESC, oi.id ASC;
+
+TRUNCATE
+TRUNCATE TABLE
+  public.orders,
+  public.order_items,
+  public.order_forward_tokens
+RESTART IDENTITY
+CASCADE;
+
+

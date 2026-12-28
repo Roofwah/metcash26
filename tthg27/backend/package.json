@@ -1,0 +1,19 @@
+{
+  "name": "tthg27-backend",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "schema:init": "node -e \"require('./initSchema').initTthg27Schema().then(() => console.log('tthg27 schema ready')).catch(e => { console.error(e); process.exit(1); })\"",
+    "offers:load": "node -e \"require('./loadOffersCsv').loadOffersCsvToDatabase().then(r => console.log(r)).catch(e => { console.error(e); process.exit(1); })\"",
+    "stores:load": "node -e \"require('./loadStoresCsv').loadStoresCsvToDatabase().then(r => console.log(r)).catch(e => { console.error(e); process.exit(1); })\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "nodemailer": "^8.0.11",
+    "pg": "^8.13.0"
+  }
+}
