@@ -28,7 +28,7 @@ echo "ww26=${WW26:-skip} tthg27=${TTHG27:-skip} ihg27=${IHG27:-skip}"
 
 npm --prefix backend install --include=dev
 npm --prefix frontend install --include=dev
-CI= DISABLE_ESLINT_PLUGIN=true npm --prefix frontend run build
+REACT_APP_GIT_COMMIT="$GIT_COMMIT" CI= DISABLE_ESLINT_PLUGIN=true npm --prefix frontend run build
 
 if [ -n "$WW26" ] && [ -f "$WW26/frontend/package.json" ]; then
   npm --prefix "$WW26/backend" install
@@ -41,7 +41,7 @@ fi
 if [ -n "$TTHG27" ] && [ -f "$TTHG27/ipad/frontend/package.json" ]; then
   npm --prefix "$TTHG27/backend" install
   npm --prefix "$TTHG27/ipad/frontend" install --include=dev
-  CI= DISABLE_ESLINT_PLUGIN=true npm --prefix "$TTHG27/ipad/frontend" run build
+  REACT_APP_GIT_COMMIT="$GIT_COMMIT" CI= DISABLE_ESLINT_PLUGIN=true npm --prefix "$TTHG27/ipad/frontend" run build
 else
   echo "Skipping tthg27 iPad build"
 fi

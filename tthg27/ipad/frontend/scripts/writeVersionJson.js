@@ -19,7 +19,11 @@ function formatLocalStamp(date) {
   return `${y}-${m}-${d} ${hh}:${mm}`;
 }
 
-const repoCommit = run('git rev-parse --short HEAD') || 'unknown';
+const envCommit = String(
+  process.env.REACT_APP_GIT_COMMIT || process.env.RENDER_GIT_COMMIT || '',
+).trim();
+const repoCommit =
+  envCommit || run('git rev-parse --short HEAD') || 'dev';
 const now = new Date();
 const payload = {
   commit: repoCommit,

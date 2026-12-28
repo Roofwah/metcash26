@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './Footer.css';
 import { offersUrl } from '../api';
+import { publicAsset } from '../config/channel';
 
 interface FooterProps {
   onBack?: (() => void) | null;
@@ -27,10 +28,7 @@ const Footer: React.FC<FooterProps> = ({ onBack, hideStatusOrb = false }) => {
   }, []);
 
   useEffect(() => {
-    const versionPath = window.location.pathname.startsWith('/metcash26')
-      ? '/metcash26/version.json'
-      : '/version.json';
-    fetch(versionPath, { cache: 'no-store' })
+    fetch(publicAsset('version.json'), { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         const stamp = String(data?.stamp || '').trim();
