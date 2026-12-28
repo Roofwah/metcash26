@@ -53,7 +53,7 @@ const CHANNELS = [
     route: '/supercheap26',
     label: 'Supercheap Auto',
     subtitle: 'Store Data into Action',
-    status: 'coming_soon',
+    status: 'idle',
     requiredGrant: 'supercheap26',
   },
 ];
