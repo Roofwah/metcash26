@@ -19,17 +19,24 @@ function formatLocalStamp(date) {
   return `${y}-${m}-${d} ${hh}:${mm}`;
 }
 
+function shortCommit(ref) {
+  const s = String(ref || '').trim();
+  if (!s) return '';
+  if (/^[a-f0-9]{7,40}$/i.test(s)) return s.slice(0, 7).toLowerCase();
+  return s.length > 12 ? s.slice(0, 7) : s;
+}
+
 const envCommit = String(
   process.env.REACT_APP_GIT_COMMIT || process.env.RENDER_GIT_COMMIT || '',
 ).trim();
 const repoCommit =
-  envCommit || run('git rev-parse --short HEAD') || 'dev';
+  shortCommit(envCommit) || shortCommit(run('git rev-parse --short HEAD')) || 'dev';
 const now = new Date();
 const payload = {
   commit: repoCommit,
   builtAtIso: now.toISOString(),
   builtAtLocal: formatLocalStamp(now),
-  stamp: `${repoCommit}  ·  ${formatLocalStamp(now)}`,
+  stamp: repoCommit,
 };
 
 const outPath = path.join(__dirname, '..', 'public', 'version.json');
