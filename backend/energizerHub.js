@@ -48,6 +48,14 @@ const CHANNELS = [
     status: 'coming_soon',
     requiredGrant: 'bunnings26',
   },
+  {
+    id: 'supercheap26',
+    route: '/supercheap26',
+    label: 'Supercheap Auto',
+    subtitle: 'Store Data into Action',
+    status: 'coming_soon',
+    requiredGrant: 'supercheap26',
+  },
 ];
 
 function listChannels(opts = {}) {
@@ -79,7 +87,7 @@ function registerEnergizerHub(app, opts) {
   const pool = opts.pool;
 
   const devGrants = String(
-    process.env.PLATFORM_DEV_GRANTS || 'metcash26,ww26,bunnings26,tthg27',
+    process.env.PLATFORM_DEV_GRANTS || 'metcash26,ww26,bunnings26,tthg27,supercheap26',
   )
     .split(',')
     .map((g) => g.trim())
@@ -109,6 +117,9 @@ function registerEnergizerHub(app, opts) {
           grants = fromDb;
           // Same Energizer AU login — show TTHG hub tile for all granted reps.
           if (!grants.includes('tthg27')) grants.push('tthg27');
+          for (const teaser of ['bunnings26', 'supercheap26']) {
+            if (!grants.includes(teaser)) grants.push(teaser);
+          }
         }
       } catch {
         // optional RBAC table

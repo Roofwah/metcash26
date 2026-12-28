@@ -9,6 +9,8 @@ interface FooterProps {
   hideStatusOrb?: boolean;
 }
 
+const FOOTER_YEAR = new Date().getFullYear();
+
 const Footer: React.FC<FooterProps> = ({ onBack, hideStatusOrb = false }) => {
   const [backendConnected, setBackendConnected] = useState(false);
   const [commitStamp, setCommitStamp] = useState('build unknown');
@@ -56,7 +58,7 @@ const Footer: React.FC<FooterProps> = ({ onBack, hideStatusOrb = false }) => {
 
         {/* Centre: wordmark + status dot */}
         <div className="footer-centre">
-          <span className="footer-wordmark">dble.co | Flow MKTG &copy; 2026</span>
+          <span className="footer-wordmark">dble.co | Flow MKTG &copy; {FOOTER_YEAR}</span>
           {!hideStatusOrb && (
             <div className="status-circles">
               <div
