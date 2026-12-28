@@ -26,3 +26,5 @@ code {
 
 /* iPad / tablet density layer (768px–1366px) — see ipad.css */
 @import './ipad.css';
+/* Laptop / desktop (>1366px) — centered column + side breathing room */
+@import './styles/tthg-laptop.css';
