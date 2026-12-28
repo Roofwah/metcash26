@@ -69,6 +69,7 @@ function channelHref(ch) {
 
 function badgeFor(status) {
   if (status === 'active') return '<span class="badge badge-active">Active</span>';
+  if (status === 'idle') return '<span class="badge badge-idle">Idle</span>';
   if (status === 'coming_soon') return '<span class="badge badge-soon">Coming soon</span>';
   return '';
 }

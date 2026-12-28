@@ -233,6 +233,7 @@ body {
 }
 
 .badge-active { background: rgba(62, 207, 142, 0.2); color: var(--success); }
+.badge-idle { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
 .badge-soon { background: rgba(245, 166, 35, 0.2); color: var(--warn); }
 
 .note {

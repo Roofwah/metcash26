@@ -13,7 +13,7 @@ const CHANNELS = [
     route: '/metcash26',
     label: 'Metcash / IGA',
     subtitle: 'Expo ordering & MSO',
-    status: 'active',
+    status: 'idle',
     requiredGrant: 'metcash26',
   },
   {
@@ -21,7 +21,7 @@ const CHANNELS = [
     route: '/ww26',
     label: 'Woolworths',
     subtitle: 'Expo 2026',
-    status: 'active',
+    status: 'idle',
     requiredGrant: 'ww26',
   },
   {
