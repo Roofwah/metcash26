@@ -4,7 +4,7 @@
  */
 @media (min-width: 1367px) and (hover: hover) and (pointer: fine) {
   :root {
-    --tthg-laptop-rail: min(1120px, 94vw);
+    --tthg-laptop-rail: min(1280px, calc(100vw - 2.5rem));
     --tthg-laptop-gutter: max(1.25rem, calc((100vw - var(--tthg-laptop-rail)) / 2));
   }
 
@@ -89,13 +89,15 @@
     box-sizing: border-box;
   }
 
+  /*
+   * Offers: header is position:fixed to the viewport — body must use the same
+   * left/right inset, not a narrower centered max-width on the container alone.
+   */
   .offers-listing-container.tthg-legacy-offers-listing {
-    max-width: var(--tthg-laptop-rail);
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0.25rem;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.35rem var(--tthg-laptop-gutter) 1rem;
     box-sizing: border-box;
   }
 
@@ -103,17 +105,33 @@
     left: var(--tthg-laptop-gutter) !important;
     right: var(--tthg-laptop-gutter) !important;
     width: auto !important;
-    max-width: var(--tthg-laptop-rail);
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0.65rem 0.85rem !important;
+    padding-left: max(0.85rem, var(--offers-dble-inset, 72px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  .offers-listing-container .tthg-legacy-offers-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   .offers-listing-container .tthg-legacy-offers-grid,
   .offers-listing-container .offers-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .offers-listing-container .tthg-legacy-hero-slot.offer-product-image-container {
+    --tthg-hero-h: clamp(220px, 28vh, 320px);
   }
 
   .order-summary-container {
